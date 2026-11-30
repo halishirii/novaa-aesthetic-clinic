@@ -44,8 +44,9 @@ export function renderNavbar(activeSection = "home") {
           <a href="${quickWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">
             واتساپ
           </a>
-          <a href="#consultation" class="btn btn-primary btn-sm">
-            درخواست مشاوره
+          <a href="#consultation" class="btn btn-primary btn-cta">
+            <span class="cta-spark" aria-hidden="true">✦</span>
+            <span class="cta-label">درخواست مشاوره</span>
           </a>
           <button type="button" id="menuToggleBtn" class="icon-btn menu-toggle" aria-label="باز کردن منو" aria-expanded="false">
             ☰
@@ -56,7 +57,7 @@ export function renderNavbar(activeSection = "home") {
       <nav id="mobileDrawer" class="mobile-drawer" aria-label="منوی موبایل">
         ${mobileLinksHtml}
         <div class="drawer-cta">
-          <a href="#consultation" class="btn btn-primary btn-sm" data-close-drawer="true">درخواست مشاوره</a>
+          <a href="#consultation" class="btn btn-primary btn-cta" data-close-drawer="true"><span class="cta-spark" aria-hidden="true">✦</span><span class="cta-label">درخواست مشاوره</span></a>
           <a href="${quickWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">واتساپ</a>
         </div>
       </nav>

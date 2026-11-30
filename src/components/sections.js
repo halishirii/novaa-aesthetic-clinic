@@ -33,7 +33,7 @@ export function renderHeroSection() {
           </p>
 
           <div class="hero-cta-row">
-            <a href="#consultation" class="btn btn-primary">رزرو مشاوره و نوبت</a>
+            <a href="#consultation" class="btn btn-primary btn-cta"><span class="cta-spark" aria-hidden="true">✦</span><span class="cta-label">رزرو مشاوره و نوبت</span></a>
             <a href="#services" class="btn btn-secondary">مشاهده خدمات</a>
             <a href="${heroWa}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">مشاوره سریع واتساپ</a>
           </div>

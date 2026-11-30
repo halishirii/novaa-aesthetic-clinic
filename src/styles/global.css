@@ -1051,3 +1051,129 @@ button {
     display: none;
   }
 }
+
+/* ==========================================================
+   Attention-grabbing CTA button (pulse ring + shine + twinkle)
+   ========================================================== */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 44px;
+  padding: 0 24px;
+  gap: 8px;
+  border: 0;
+  border-radius: 14px;
+  line-height: 1;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #1f5c68 0%, #2b7a89 100%);
+  animation: ctaPulse 2.8s ease-out infinite;
+}
+
+.btn-cta:hover {
+  background: linear-gradient(135deg, #16444d 0%, #1f5c68 100%);
+  animation-play-state: paused;
+}
+
+.btn-cta .cta-label {
+  position: relative;
+  z-index: 1;
+  line-height: 1.2;
+}
+
+.btn-cta .cta-spark {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  font-size: 0.85em;
+  line-height: 1;
+  color: #f3d9a0;
+  animation: ctaTwinkle 2.4s ease-in-out infinite;
+}
+
+/* moving light sweep */
+.btn-cta::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -70%;
+  width: 45%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.38) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: ctaShine 3.6s ease-in-out infinite;
+}
+
+.navbar .btn-cta {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 0.9rem;
+}
+
+.hero-cta-row .btn-cta {
+  min-height: 52px;
+  padding: 0 30px;
+  font-size: 1rem;
+}
+
+.drawer-cta .btn-cta {
+  width: 100%;
+  padding: 0 12px;
+  font-size: 0.9rem;
+}
+
+@keyframes ctaPulse {
+  0% {
+    box-shadow: 0 6px 16px rgba(31, 92, 104, 0.25), 0 0 0 0 rgba(197, 155, 82, 0.55);
+  }
+  70% {
+    box-shadow: 0 6px 16px rgba(31, 92, 104, 0.25), 0 0 0 14px rgba(197, 155, 82, 0);
+  }
+  100% {
+    box-shadow: 0 6px 16px rgba(31, 92, 104, 0.25), 0 0 0 0 rgba(197, 155, 82, 0);
+  }
+}
+
+@keyframes ctaShine {
+  0%,
+  55% {
+    left: -70%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes ctaTwinkle {
+  0%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35) rotate(90deg);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta,
+  .btn-cta::before,
+  .btn-cta .cta-spark {
+    animation: none;
+  }
+}
+
+.navbar .btn-sm {
+  min-height: 44px;
+}
+
+.navbar .btn-whatsapp {
+  border-radius: 14px;
+}
+
+.icon-btn {
+  border-radius: 14px;
+}
