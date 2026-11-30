@@ -55,6 +55,10 @@ export function renderNavbar(activeSection = "home") {
 
       <nav id="mobileDrawer" class="mobile-drawer" aria-label="منوی موبایل">
         ${mobileLinksHtml}
+        <div class="drawer-cta">
+          <a href="#consultation" class="btn btn-primary btn-sm" data-close-drawer="true">درخواست مشاوره</a>
+          <a href="${quickWaUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm">واتساپ</a>
+        </div>
       </nav>
     </header>
   `;

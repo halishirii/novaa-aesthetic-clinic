@@ -696,12 +696,6 @@ button {
 }
 
 @media (min-width: 960px) {
-  .nav-links {
-    display: flex;
-  }
-  .menu-toggle {
-    display: none;
-  }
   .hero-grid {
     grid-template-columns: 1.12fr 0.88fr;
   }
@@ -713,5 +707,347 @@ button {
   }
   .footer-grid {
     grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+/* ==========================================================
+   Visual polish: header, buttons, cards, spacing, typography
+   ========================================================== */
+
+/* Buttons */
+.btn {
+  min-height: 48px;
+  padding: 12px 26px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.btn-sm {
+  min-height: 42px;
+  padding: 9px 20px;
+  font-size: 0.88rem;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  box-shadow: 0 6px 16px rgba(31, 92, 104, 0.22);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 22px rgba(31, 92, 104, 0.28);
+}
+
+.btn-whatsapp {
+  box-shadow: 0 6px 16px rgba(27, 143, 90, 0.22);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+/* Header */
+.navbar {
+  min-height: 72px;
+  gap: 20px;
+}
+
+.brand-mark {
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  white-space: nowrap;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.nav-links {
+  gap: 4px;
+  margin-inline: auto;
+}
+
+.nav-links a {
+  display: block;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.92rem;
+  white-space: nowrap;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.nav-links a:hover {
+  background: var(--accent-warm-soft);
+}
+
+.nav-links a.active {
+  background: rgba(31, 92, 104, 0.1);
+}
+
+.nav-actions {
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.icon-btn:hover {
+  border-color: var(--accent-primary);
+}
+
+.menu-toggle {
+  display: inline-flex;
+}
+
+.mobile-drawer {
+  padding: 8px 20px 24px;
+}
+
+.mobile-drawer.open {
+  gap: 0;
+}
+
+.mobile-drawer a:not(.btn) {
+  padding: 14px 4px;
+  font-size: 1rem;
+}
+
+.drawer-cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.drawer-cta .btn {
+  width: 100%;
+  padding-inline: 12px;
+}
+
+@media (min-width: 1180px) {
+  .nav-actions > .btn-whatsapp {
+    display: none;
+  }
+  .nav-links a {
+    padding: 8px 11px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .nav-links {
+    display: flex;
+  }
+  .menu-toggle,
+  .mobile-drawer,
+  .mobile-drawer.open {
+    display: none;
+  }
+}
+
+/* Hero */
+.hero {
+  padding-block: 56px 84px;
+}
+
+.hero-desc {
+  line-height: 1.95;
+}
+
+.hero-cta-row {
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.trust-strip {
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.trust-item span {
+  display: block;
+  line-height: 1.6;
+}
+
+/* Sections */
+.section {
+  padding-block: 80px;
+}
+
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-subtitle {
+  line-height: 1.9;
+}
+
+/* Filter pills */
+.filter-bar {
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-pill {
+  min-height: 42px;
+  padding: 9px 20px;
+  font-size: 0.9rem;
+}
+
+/* Cards */
+.cards-grid {
+  gap: 24px;
+}
+
+.card-body {
+  padding: 22px 22px 8px;
+}
+
+.card-meta {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.tag {
+  padding: 5px 12px;
+  line-height: 1.5;
+}
+
+.card-title {
+  margin-bottom: 10px;
+  line-height: 1.55;
+}
+
+.card-text {
+  margin-bottom: 18px;
+  line-height: 1.9;
+}
+
+.card-footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  padding: 10px 22px 22px;
+}
+
+.card-footer .btn {
+  width: 100%;
+  padding-inline: 12px;
+}
+
+/* Gallery */
+.stage-box {
+  padding: 16px 14px;
+}
+
+.compliance-banner {
+  padding: 18px 22px;
+  line-height: 1.9;
+}
+
+/* Form */
+.form-card {
+  padding: 28px;
+}
+
+.field input,
+.field select,
+.field textarea {
+  padding: 13px 16px;
+  font-size: 0.98rem;
+}
+
+.field label {
+  margin-bottom: 8px;
+}
+
+.form-actions {
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Floating WhatsApp */
+.whatsapp-fab {
+  padding: 12px 20px;
+  min-height: 48px;
+  line-height: 1.3;
+}
+
+/* Footer */
+.footer-grid li a:hover {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 639px) {
+  .navbar {
+    min-height: 64px;
+    gap: 12px;
+  }
+  .brand-name {
+    font-size: 1.3rem;
+  }
+  .brand-tagline,
+  .nav-actions > .btn {
+    display: none;
+  }
+  .hero {
+    padding-block: 36px 56px;
+  }
+  .hero-cta-row .btn {
+    flex: 1 1 100%;
+  }
+  .trust-strip {
+    gap: 10px;
+  }
+  .trust-item strong {
+    font-size: 1rem;
+  }
+  .trust-item span {
+    font-size: 0.76rem;
+  }
+  .section {
+    padding-block: 56px;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .form-card {
+    padding: 20px;
+  }
+  .form-actions .btn {
+    flex: 1 1 100%;
+  }
+  .whatsapp-fab {
+    bottom: 16px;
+    left: 16px;
+    padding: 10px 16px;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1179px) {
+  .drawer-cta {
+    display: none;
   }
 }
