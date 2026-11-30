@@ -1,0 +1,46 @@
+:root {
+  --bg-primary: #fdfbf7;
+  --bg-secondary: #f5efe6;
+  --bg-elevated: #ffffff;
+  --text-primary: #172026;
+  --text-secondary: #536068;
+  --text-muted: #7c8890;
+  --accent-primary: #1f5c68;
+  --accent-primary-hover: #16444d;
+  --accent-warm: #c59b52;
+  --accent-warm-soft: rgba(197, 155, 82, 0.14);
+  --border-subtle: rgba(23, 32, 38, 0.1);
+  --border-strong: rgba(23, 32, 38, 0.2);
+  --success-bg: #e7f4ef;
+  --success-text: #165b45;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --shadow-soft: 0 10px 30px rgba(23, 32, 38, 0.06);
+  --shadow-card: 0 16px 40px rgba(23, 32, 38, 0.08);
+  --font-display: "Lalezar", "Vazirmatn", sans-serif;
+  --font-body: "Vazirmatn", sans-serif;
+  --container-max: 1200px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-base: 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme="dark"] {
+  --bg-primary: #101518;
+  --bg-secondary: #161d21;
+  --bg-elevated: #1c252a;
+  --text-primary: #f3efe8;
+  --text-secondary: #b9c2c7;
+  --text-muted: #88949c;
+  --accent-primary: #4da3b2;
+  --accent-primary-hover: #64b8c7;
+  --accent-warm: #d5ae68;
+  --accent-warm-soft: rgba(213, 174, 104, 0.15);
+  --border-subtle: rgba(243, 239, 232, 0.1);
+  --border-strong: rgba(243, 239, 232, 0.22);
+  --success-bg: rgba(34, 139, 104, 0.2);
+  --success-text: #7ee2be;
+  --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.32);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.42);
+}
