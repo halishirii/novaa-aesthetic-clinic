@@ -1,6 +1,6 @@
 export const clinicConfig = {
-  brandName: "کلینیک زیبایی نووآ",
-  brandEn: "Novaa Aesthetic & Dermatology Clinic",
+  brandName: "کلینیک زیبایی استارفیس",
+  brandEn: "Starface Aesthetic & Dermatology Clinic",
   tagline: "زیبایی علمی، طبیعی و ایمن زیر نظر متخصصان پوست و مو",
   whatsappNumber: "989120000000",
   phoneDisplay: "۰۲۱-۸۸۷۷۶۶۵۵",
