@@ -1177,3 +1177,110 @@ button {
 .icon-btn {
   border-radius: 14px;
 }
+
+
+/* Starface editorial hero banners */
+.hero-photo-stage {
+  position: relative;
+  min-height: 390px;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: #eadfd6;
+  isolation: isolate;
+}
+.hero-photo-stage::after,
+.editorial-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(28, 23, 22, .02) 20%, rgba(28, 23, 22, .12) 100%);
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  min-height: 390px;
+  object-fit: cover;
+  object-position: center 42%;
+  animation: starfaceKenBurns 18s ease-in-out infinite alternate;
+}
+.hero-photo-shimmer {
+  position: absolute;
+  inset: -30% auto -30% -45%;
+  width: 28%;
+  transform: rotate(18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.32), transparent);
+  animation: starfaceShimmer 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.editorial-banner {
+  position: relative;
+  min-height: 290px;
+  margin-bottom: 42px;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--radius-lg);
+  background: #e8ddd3;
+  box-shadow: var(--shadow-card);
+}
+.editorial-banner > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  animation: starfaceKenBurns 22s ease-in-out infinite alternate;
+}
+.editorial-banner::after {
+  background: linear-gradient(90deg, rgba(24,20,19,.58) 0%, rgba(24,20,19,.28) 48%, rgba(24,20,19,.04) 100%);
+}
+.editorial-banner-copy {
+  position: relative;
+  z-index: 1;
+  width: min(620px, 90%);
+  padding: 48px 46px;
+  color: #fff;
+  animation: starfaceFadeUp .9s ease both;
+}
+.editorial-banner-copy .eyebrow {
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+.editorial-banner-copy h2 {
+  margin: 10px 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3.5vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.35;
+}
+.editorial-banner-copy p {
+  margin: 0;
+  max-width: 480px;
+  color: rgba(255,255,255,.92);
+  line-height: 1.9;
+}
+@keyframes starfaceKenBurns {
+  from { transform: scale(1.015); }
+  to { transform: scale(1.09); }
+}
+@keyframes starfaceShimmer {
+  0%, 22% { left: -45%; opacity: 0; }
+  38% { opacity: .9; }
+  58%, 100% { left: 130%; opacity: 0; }
+}
+@keyframes starfaceFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 639px) {
+  .hero-photo-stage, .hero-photo { min-height: 280px; }
+  .editorial-banner { min-height: 260px; margin-bottom: 30px; }
+  .editorial-banner-copy { padding: 30px 24px; width: 100%; }
+  .editorial-banner::after { background: linear-gradient(0deg, rgba(24,20,19,.68), rgba(24,20,19,.12)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo, .editorial-banner > img, .hero-photo-shimmer, .editorial-banner-copy { animation: none !important; }
+}
