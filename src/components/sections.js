@@ -8,7 +8,7 @@ import { renderHeroClinicArt, renderServiceCardArt, renderDoctorArt } from "./ar
 
 export function renderHeroSection() {
   const heroWa = buildWhatsAppUrl(clinicConfig.whatsappNumber, {
-    service: "دریافت مشاوره و نوبت کلینیک نووآ"
+    service: "دریافت مشاوره و نوبت کلینیک استارفیس"
   });
 
   const statsHtml = clinicConfig.stats
