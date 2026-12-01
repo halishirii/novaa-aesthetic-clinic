@@ -4,11 +4,17 @@ import { doctorsData } from "../data/doctors.js";
 import { galleryCases } from "../data/gallery.js";
 import { filterServicesByCategory } from "../utils/filters.js";
 import { buildWhatsAppUrl } from "../utils/whatsapp.js";
-import { renderHeroClinicArt, renderServiceCardArt, renderDoctorArt } from "./artwork.js";
+import { renderServiceCardArt, renderDoctorArt } from "./artwork.js";
+import { galleryPhotos } from "../data/gallery.js";
+
+const heroSlides = [
+  { id: "hero-1", alt: "مراقبت تخصصی پوست با دستگاه در کلینیک استارفیس" },
+  { id: "hero-2", alt: "زیبایی، اعتماد به نفس و درخشش پوست در کلینیک استارفیس" }
+];
 
 export function renderHeroSection() {
   const heroWa = buildWhatsAppUrl(clinicConfig.whatsappNumber, {
-    service: "دریافت مشاوره و نوبت کلینیک نووآ"
+    service: "دریافت مشاوره و نوبت کلینیک استارفیس"
   });
 
   const statsHtml = clinicConfig.stats
@@ -22,36 +28,57 @@ export function renderHeroSection() {
     )
     .join("");
 
-  return `
-    <section id="home" class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">✦ ${clinicConfig.brandName}</span>
-          <h1 class="hero-title">زیبایی طبیعی، علمی و متناسب با چهره شما</h1>
-          <p class="hero-desc">
-            در ${clinicConfig.brandName} تمرکز ما بر ارزیابی تخصصی پوست، مو و لیزر، توضیح شفاف روند درمان و همراهی مطمئن مراجعه‌کنندگان است؛ از اولین مشاوره تا پیگیری پس از جلسه.
-          </p>
+  const slidesHtml = heroSlides
+    .map(
+      (sl, i) => `
+      <figure class="sf-slide${i === 0 ? " is-active" : ""}" data-hero-slide aria-hidden="${i === 0 ? "false" : "true"}">
+        <picture>
+          <source media="(max-width: 700px)" srcset="./public/images/hero/${sl.id}-m.webp" />
+          <img src="./public/images/hero/${sl.id}.webp" width="1672" height="941" alt="${sl.alt}" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />
+        </picture>
+      </figure>`
+    )
+    .join("");
 
-          <div class="hero-cta-row">
-            <a href="#consultation" class="btn btn-primary btn-cta"><span class="cta-spark" aria-hidden="true">✦</span><span class="cta-label">رزرو مشاوره و نوبت</span></a>
+  const dotsHtml = heroSlides
+    .map(
+      (sl, i) => `<button type="button" class="sf-dot${i === 0 ? " is-active" : ""}" data-hero-dot="${i}" aria-label="اسلاید ${i + 1}"><span></span></button>`
+    )
+    .join("");
+
+  const petals = Array.from({ length: 8 }, (_, i) => `<i class="sf-petal p${i + 1}"></i>`).join("");
+
+  return `
+    <section id="home" class="sf-hero" aria-roledescription="carousel" aria-label="معرفی ${clinicConfig.brandName}">
+      <div class="sf-stage" data-hero-stage>
+        ${slidesHtml}
+        <div class="sf-sheen" aria-hidden="true"></div>
+        <div class="sf-petals" aria-hidden="true">${petals}</div>
+        <div class="sf-dots">
+          <button type="button" class="sf-arrow sf-arrow-prev" data-hero-prev aria-label="اسلاید قبلی">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+          <div class="sf-dot-list" role="tablist" aria-label="انتخاب اسلاید">${dotsHtml}</div>
+          <button type="button" class="sf-arrow sf-arrow-next" data-hero-next aria-label="اسلاید بعدی">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="sf-action-bar">
+          <div class="sf-action-text">
+            <h1>زیبایی طبیعی، با مراقبتی تخصصی</h1>
+            <p>تجربه‌ای متفاوت از مراقبت پوست و زیبایی، متناسب با نیاز شما.</p>
+          </div>
+          <div class="sf-action-buttons">
+            <a href="#consultation" class="btn btn-primary btn-cta"><span class="cta-spark" aria-hidden="true">✦</span><span class="cta-label">رزرو و مشاهده نوبت</span></a>
             <a href="#services" class="btn btn-secondary">مشاهده خدمات</a>
             <a href="${heroWa}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">مشاوره سریع واتساپ</a>
           </div>
-
-          <div class="trust-strip">
-            ${statsHtml}
-          </div>
         </div>
-
-        <div class="hero-visual">
-          ${renderHeroClinicArt()}
-          <div class="hero-badge-card">
-            <div>
-              <strong style="display:block;font-size:0.92rem">ارزیابی تخصصی پیش از شروع هر درمان</strong>
-              <span style="font-size:0.8rem;color:#536068">${clinicConfig.cityArea}</span>
-            </div>
-            <a href="#consultation" class="btn btn-primary btn-sm">ثبت نوبت</a>
-          </div>
+        <div class="trust-strip sf-trust">
+          ${statsHtml}
         </div>
       </div>
     </section>
@@ -220,6 +247,19 @@ export function renderGallerySection() {
     )
     .join("");
 
+  const photosHtml = galleryPhotos
+    .map(
+      (ph, i) => `
+      <button type="button" class="gp-item gp-${i + 1}" data-gallery-open="${i}" aria-label="مشاهده تصویر: ${ph.title}">
+        <img src="./public/images/gallery/${ph.file}" width="1376" height="768" alt="${ph.alt}" loading="lazy" decoding="async" />
+        <span class="gp-caption"><strong>${ph.title}</strong><small>${ph.caption}</small></span>
+        <span class="gp-zoom" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </button>`
+    )
+    .join("");
+
   return `
     <section id="gallery" class="section section-alt">
       <div class="container">
@@ -232,6 +272,11 @@ export function renderGallerySection() {
             </p>
           </div>
         </div>
+
+        <div class="gp-grid">
+          ${photosHtml}
+        </div>
+        <p class="gp-note">تصاویر بالا برای معرفی فضای کلینیک و روند ارائه خدمات است و نمایانگر نتیجه قطعی هیچ درمانی نیست.</p>
 
         <div class="compliance-banner">
           <strong>تذکر اطلاع‌رسانی پزشکی:</strong> ${clinicConfig.medicalDisclaimer}

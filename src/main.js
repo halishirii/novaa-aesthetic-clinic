@@ -9,9 +9,11 @@ import {
   renderConsultationSection
 } from "./components/sections.js";
 import { buildWhatsAppUrl } from "./utils/whatsapp.js";
+import { galleryPhotos } from "./data/gallery.js";
+import { initHeroSlider, initGalleryLightbox } from "./components/heroSlider.js";
 
-const STORAGE_THEME_KEY = "novaa_theme";
-const STORAGE_LEADS_KEY = "novaa_consultation_leads";
+const STORAGE_THEME_KEY = "starface_theme";
+const STORAGE_LEADS_KEY = "starface_consultation_leads";
 
 let activeCategory = "all";
 let currentModalService = null;
@@ -173,6 +175,8 @@ function bindEvents() {
   });
 
   bindServiceActions();
+  initHeroSlider();
+  initGalleryLightbox(galleryPhotos);
 
   document.querySelectorAll("[data-select-doctor]").forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -1,7 +1,7 @@
 export function buildWhatsAppUrl(phone, payload) {
   const cleanPhone = String(phone || "").replace(/[^0-9]/g, "");
   const lines = [
-    "سلام، درخواست مشاوره از سایت کلینیک زیبایی نووآ دارم:",
+    "سلام، درخواست مشاوره از سایت کلینیک زیبایی استارفیس دارم:",
     payload.name ? `• نام و نام خانوادگی: ${payload.name}` : null,
     payload.phone ? `• شماره تماس: ${payload.phone}` : null,
     payload.service ? `• خدمت موردنظر: ${payload.service}` : null,

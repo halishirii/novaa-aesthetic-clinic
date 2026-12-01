@@ -1,4 +1,4 @@
-name: Deploy Novaa Aesthetic Clinic to GitHub Pages
+name: Deploy Starface Aesthetic Clinic to GitHub Pages
 
 on:
   push:
