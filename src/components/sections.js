@@ -44,7 +44,10 @@ export function renderHeroSection() {
         </div>
 
         <div class="hero-visual">
-          ${renderHeroClinicArt()}
+          <div class="hero-photo-stage">
+            <img class="hero-photo hero-photo-home" src="https://images.unsplash.com/photo-1761718210089-ba3bb5ccb54f?auto=format&fit=crop&w=1800&q=85" alt="مراقبت تخصصی پوست در کلینیک زیبایی" fetchpriority="high" />
+            <span class="hero-photo-shimmer" aria-hidden="true"></span>
+          </div>
           <div class="hero-badge-card">
             <div>
               <strong style="display:block;font-size:0.92rem">ارزیابی تخصصی پیش از شروع هر درمان</strong>
@@ -106,6 +109,14 @@ export function renderServicesSection(selectedCategory = "all") {
   return `
     <section id="services" class="section section-alt">
       <div class="container">
+        <div class="editorial-banner services-banner">
+          <img src="https://images.unsplash.com/photo-1761718209793-cb6d348831e0?auto=format&fit=crop&w=1800&q=85" alt="مراقبت و پاکسازی تخصصی پوست" loading="lazy" />
+          <div class="editorial-banner-copy">
+            <span class="eyebrow">STARFACE · SKINCARE</span>
+            <h2>مراقبت تخصصی، با نگاهی دقیق به زیبایی طبیعی</h2>
+            <p>خدمات متناسب با نیاز پوست شما، از ارزیابی تا مراقبت حرفه‌ای.</p>
+          </div>
+        </div>
         <div class="section-header">
           <div>
             <span class="eyebrow">خدمات تخصصی</span>
@@ -223,6 +234,14 @@ export function renderGallerySection() {
   return `
     <section id="gallery" class="section section-alt">
       <div class="container">
+        <div class="editorial-banner gallery-banner">
+          <img src="https://images.unsplash.com/photo-1761819920857-7edc5e808fd3?auto=format&fit=crop&w=1800&q=85" alt="نمای نزدیک مراقبت زیبایی و جوان‌سازی پوست" loading="lazy" />
+          <div class="editorial-banner-copy">
+            <span class="eyebrow">STARFACE · GALLERY</span>
+            <h2>زیبایی طبیعی، در مسیر مراقبت آگاهانه</h2>
+            <p>نگاهی به خدمات، مراقبت‌ها و محتوای آموزشی استارفیس.</p>
+          </div>
+        </div>
         <div class="section-header">
           <div>
             <span class="eyebrow">گالری و اطلاع‌رسانی</span>
